@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Characters Stories | Dimensional Quest</title>
+  <meta name="description" content="Baca kisah lengkap lima karakter lintas dimensi Dimensional Quest: Raka, Hawl, Triatta-01, Ratu Fatimah, dan Asmara beserta narasi audio.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header id="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html" aria-label="Beranda Dimensional Quest">
+        <img class="brand-logo" src="assets/images/logo.png" alt="Logo Dimensional Quest" width="132" height="57">
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav aria-label="Navigasi Utama">
+        <ul id="primary-nav" class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link active" href="story.html" aria-current="page">Story</a></li>
+          <li><a class="nav-link" href="history.html">History</a></li>
+          <li><a class="nav-link" href="world.html">World</a></li>
+          <li><a class="nav-link" href="brainstorming.html">Brainstorming</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section-pad surface-forest" aria-labelledby="story-title">
+      <div class="container center-header" style="margin-bottom: 0;">
+        <h1 id="story-title">Characters Stories</h1>
+        <p class="lead-text">
+          Pilih karakter untuk membaca latar belakang dunia asalnya dan dengarkan narasi cerita sebelum memulai petualangan.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad surface-parchment-light" aria-label="Pemilih Cerita Karakter">
+      <div class="container">
+        <div class="tab-bar" role="tablist" aria-label="Pilih karakter Dimensional Quest">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-character="raka">Raka</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-character="hawl">Hawl</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-character="triatta">Triatta-01</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-character="fatimah">Ratu Fatimah</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-character="asmara">Asmara</button>
+        </div>
+
+        <div class="story-spotlight" id="character-spotlight">
+          <div class="story-card-frame">
+            <img id="story-char-img" src="assets/images/card raka.png" alt="Kartu karakter Raka" width="320" height="480" fetchpriority="high">
+          </div>
+
+          <div>
+            <h2 id="story-char-heading">Raka, Petualang Muda Penjaga Pusaka</h2>
+            <p class="lead-text" id="story-char-summary">
+              Petualang cerdik, berani, dan kompetitif yang selalu mengandalkan strategi matang. Ia mengejar liontin warisan kakeknya setelah segel pusaka itu terlepas.
+            </p>
+
+            <div class="audio-player" aria-label="Pemutar Narasi Cerita">
+              <button type="button" class="audio-play-btn" id="audio-toggle-btn" aria-label="Putar narasi cerita">
+                <svg id="audio-icon-play" width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                  <path d="M3 2L18 11L3 20V2Z" fill="currentColor"/>
+                </svg>
+                <svg id="audio-icon-pause" width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true" hidden>
+                  <rect x="2" y="2" width="5" height="16" rx="1.5" fill="currentColor"/>
+                  <rect x="11" y="2" width="5" height="16" rx="1.5" fill="currentColor"/>
+                </svg>
+              </button>
+              <div class="audio-track">
+                <div class="audio-meta">
+                  <span class="audio-title" id="audio-track-title">Dengarkan Narasi Karakter: Raka</span>
+                  <span class="audio-time" id="audio-time-label">0:00 / 0:35</span>
+                </div>
+                <div class="audio-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="audio-progress-wrap">
+                  <div class="audio-bar-fill" id="audio-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+            <p class="sr-only" id="audio-status-msg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <article id="story-scroll" aria-labelledby="scroll-lore-title">
+          <div class="scroll-rod" aria-hidden="true">
+            <span class="scroll-knob"></span>
+            <span class="scroll-knob"></span>
+          </div>
+          <div class="scroll-paper">
+            <h3 id="scroll-lore-title">Kisah Lengkap Raka</h3>
+            <div id="story-lore-body">
+              <p>
+                Tumbuh di sebuah desa yang dikelilingi area persawahan, Raka dikenal sebagai petualang muda yang cerdik, berani, dan kompetitif serta selalu mengandalkan strategi matang dalam menghadapi berbagai tantangan.
+              </p>
+              <p>
+                Ketika liontin kesayangan sang kakek yang menyimpan banyak kenangan berharga bagi keluarganya hilang setelah segelnya tak sengaja terbuka, Raka bertekad kuat mengejarnya seorang diri menyusuri jejak terakhir benda tersebut. Meski harus berhadapan dengan medan berlumpur, derasnya aliran air, portal dimensi, hingga sulur duri tak terduga, ia terus beradaptasi dan pantang menyerah hingga pusaka keluarganya kembali.
+              </p>
+            </div>
+          </div>
+          <div class="scroll-rod" aria-hidden="true">
+            <span class="scroll-knob"></span>
+            <span class="scroll-knob"></span>
+          </div>
+        </article>
+
+        <div class="storybook-cta">
+          <button type="button" class="btn btn-primary" id="open-storybook-btn">Lihat Cerita Bergambar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad surface-parchment" aria-labelledby="roster-heading">
+      <div class="container">
+        <div class="center-header">
+          <h2 id="roster-heading">Empat Penyintas dari Semesta Lain</h2>
+        </div>
+
+        <div class="roster-grid-4">
+          <article class="roster-card">
+            <div class="char-portrait">
+              <img src="assets/images/char-hawl.png" alt="Ilustrasi Hawl" width="255" height="198" loading="lazy">
+            </div>
+            <h3>Hawl</h3>
+            <p class="roster-origin">Perbukitan Minang-Kera</p>
+            <p class="roster-desc">Kutu buku pemikir ekonomi politik lulusan Rotterdam-Hindia yang membebaskan kaum Demi-Human lewat tulisan, diplomasi, dan sistem koperasi demi kedaulatan Hindia-Nusantara.</p>
+            <button type="button" class="btn btn-outline" data-select-char="hawl">Baca Kisah Hawl</button>
+          </article>
+
+          <article class="roster-card">
+            <div class="char-portrait">
+              <img src="assets/images/char-triatta.png" alt="Ilustrasi Triatta-01" width="255" height="198" loading="lazy">
+            </div>
+            <h3>Triatta-01</h3>
+            <p class="roster-origin">Menara Utama Kota Siber</p>
+            <p class="roster-desc">Robot generasi pertama berzirah putih-merah-biru berdasi merah. Bukan petarung garis depan, melainkan pemikir dan penjaga memori sejarah yang menuntaskan masalah lewat perhitungan matang.</p>
+            <button type="button" class="btn btn-outline" data-select-char="triatta">Baca Kisah Triatta-01</button>
+          </article>
+
+          <article class="roster-card">
+            <div class="char-portrait">
+              <img src="assets/images/char-fatimah.png" alt="Ilustrasi Ratu Fatimah" width="255" height="198" loading="lazy">
+            </div>
+            <h3>Ratu Fatimah</h3>
+            <p class="roster-origin">Kerajaan Jayantara</p>
+            <p class="roster-desc">Ratu berhati lembut yang memikul takhta di tengah duka saat Kain Persatuan raib. Kehangatan seorang anak kecil mengembalikan tekadnya untuk menyatukan rakyat Jayantara.</p>
+            <button type="button" class="btn btn-outline" data-select-char="fatimah">Baca Kisah Ratu Fatimah</button>
+          </article>
+
+          <article class="roster-card">
+            <div class="char-portrait">
+              <img src="assets/images/char-asmara.png" alt="Ilustrasi Asmara" width="269" height="210" loading="lazy">
+            </div>
+            <h3>Asmara</h3>
+            <p class="roster-origin">Tepi Danau Tenang</p>
+            <p class="roster-desc">Angsa penjahit berhati lembut yang menolak menyerah setelah badai merobohkan bendera kain batik kebersamaan. Ia menjahit ulang potongan kain hingga persatuan warga danau berdiri lebih kuat.</p>
+            <button type="button" class="btn btn-outline" data-select-char="asmara">Baca Kisah Asmara</button>
+          </article>
+        </div>
+
+        <div class="btn-row" style="justify-content: center;">
+          <a class="btn btn-outline" href="index.html">Kembali ke Home</a>
+          <a class="btn btn-primary" href="history.html">Lanjut ke Sejarah Liontin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="storybook-modal" hidden role="dialog" aria-modal="true" aria-labelledby="storybook-title">
+    <div class="modal-dialog modal-pdf">
+      <button type="button" class="modal-close" id="storybook-close" aria-label="Tutup cerita bergambar">&times;</button>
+      <div class="modal-pdf-head">
+        <h2 id="storybook-title">Cerita Bergambar</h2>
+        <div class="btn-row" id="storybook-actions" hidden>
+          <a class="btn btn-primary btn-sm" id="storybook-download" href="#" download hidden>Unduh PDF</a>
+          <a class="btn btn-outline btn-sm" id="storybook-external" href="#" target="_blank" rel="noopener noreferrer">Buka Layar Penuh</a>
+        </div>
+      </div>
+      <div class="pdf-viewer-wrap" id="storybook-viewer" hidden>
+        <iframe
+          class="pdf-viewer-frame"
+          id="storybook-frame"
+          src="about:blank"
+          title="Cerita Bergambar Karakter Dimensional Quest"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="storybook-empty" id="storybook-empty" hidden>
+        <p>Gambar tidak tersedia</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Beranda Dimensional Quest">
+        <img src="assets/images/logo.png" alt="Logo Dimensional Quest" width="120" height="52" loading="lazy">
+      </a>
+      <ul class="footer-credits" aria-label="Tim Pembuat Website">
+        <li>Abid Faturrahman Al-Fath</li>
+        <li>Nizar Rizki Ardiansyah</li>
+        <li>Rayhan Adi Saputra</li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="back-top-btn" id="back-to-top" hidden aria-label="Kembali ke atas halaman">Ke Atas</button>
+</body>
+</html>

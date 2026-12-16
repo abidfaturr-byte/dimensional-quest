@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World, Kartu Aksi &amp; Aturan Bermain | Dimensional Quest</title>
+  <meta name="description" content="Jelajahi Labirin Belantara Dimensional Quest, 6 kartu anomali dimensi, peta papan 1-100, alur petualangan, dan daftar komponen.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header id="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html" aria-label="Beranda Dimensional Quest">
+        <img class="brand-logo" src="assets/images/logo.png" alt="Logo Dimensional Quest" width="132" height="57">
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav aria-label="Navigasi Utama">
+        <ul id="primary-nav" class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="story.html">Story</a></li>
+          <li><a class="nav-link" href="history.html">History</a></li>
+          <li><a class="nav-link active" href="world.html" aria-current="page">World</a></li>
+          <li><a class="nav-link" href="brainstorming.html">Brainstorming</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section-pad surface-forest" aria-labelledby="world-title">
+      <div class="container center-header" style="margin-bottom: 0;">
+        <h1 id="world-title">Labirin Belantara &amp; Anomali Dimensi</h1>
+        <p class="lead-text">
+          Jelajahi artefak penting, enam kartu aksi, zona papan grid 10x10, dan panduan bermain Dimensional Quest.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad surface-parchment-light" aria-labelledby="items-heading">
+      <div class="container">
+        <div class="center-header">
+          <h2 id="items-heading">Sejarah Item &amp; Elemen Dunia</h2>
+        </div>
+
+        <div class="artifact-grid">
+          <article class="artifact-card">
+            <div class="artifact-visual bg-gold">
+              <img src="assets/images/liotin.png" alt="Ilustrasi Liontin Pusaka Kakek" width="180" height="220" fetchpriority="high">
+            </div>
+            <span class="tag tag-forest">Simbol Kemenangan (Petak 100)</span>
+            <h3>Liontin Pusaka Kakek</h3>
+            <p>
+              Pusaka warisan keluarga Raka yang menyimpan energi pengabul keinginan. Bersemayam di Gerbang Altar petak ke-100 sebagai tujuan akhir seluruh petualang.
+            </p>
+          </article>
+
+          <article class="artifact-card">
+            <div class="artifact-visual bg-stone">
+              <img src="assets/images/portal.png" alt="Ilustrasi Sinar Portal Dimensi" width="184" height="238">
+            </div>
+            <span class="tag tag-forest">Jalan Pintas Naik</span>
+            <h3>Sinar Portal Dimensi</h3>
+            <p>
+              Celah batu bercahaya biru akibat retaknya segel liontin. Penjelajah yang berhenti di depan portal langsung melompat menembus ruang menuju petak atas.
+            </p>
+          </article>
+
+          <article class="artifact-card">
+            <div class="artifact-visual bg-parchment">
+              <img src="assets/images/vine.png" alt="Ilustrasi Sulur Duri Raksasa" width="288" height="212">
+            </div>
+            <span class="tag tag-forest">Rintangan Turun</span>
+            <h3>Sulur Duri Raksasa</h3>
+            <p>
+              Akar tanaman raksasa berduri tajam yang bermutasi oleh paparan energi pusaka. Pemain yang mendarat di ujung sulur akan terseret turun ke jalur bawah.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad surface-cream" id="action-cards" aria-labelledby="cards-heading">
+      <div class="container">
+        <div class="center-header">
+          <h2 id="cards-heading">6 Anomali Energi di Labirin Dimensi (Deck Cards)</h2>
+          <p class="lead-text">
+            Setiap kali petualang menginjak petak oranye kelipatan 5, sisa gelombang energi Liontin Pusaka terwujud menjadi kartu anomali. Klik tiap kartu untuk membaca kisah fenomena dan perannya dalam perburuan.
+          </p>
+        </div>
+
+        <div class="tab-bar" role="group" aria-label="Filter kategori kartu anomali">
+          <button type="button" class="tab-btn is-active" data-card-filter="all" aria-pressed="true">Semua (6)</button>
+          <button type="button" class="tab-btn" data-card-filter="attack" aria-pressed="false">Attack Card (2)</button>
+          <button type="button" class="tab-btn" data-card-filter="control" aria-pressed="false">Control Card (3)</button>
+          <button type="button" class="tab-btn" data-card-filter="wild" aria-pressed="false">Wild Card (1)</button>
+        </div>
+
+        <div class="action-cards-grid" id="cards-grid">
+          <button type="button" class="action-card-btn" data-category="attack" data-card-id="wind">
+            <img src="assets/images/att card.png" alt="Kartu Wind Push -2" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-portal">Attack Card</span>
+              <h3>Wind Push (-2)</h3>
+              <p>Hembusan angin liar dari celah dimensi yang menghantam petualang di depan hingga mundur 2 langkah.</p>
+            </div>
+          </button>
+
+          <button type="button" class="action-card-btn" data-category="attack" data-card-id="tornado">
+            <img src="assets/images/card-tornado.png" alt="Kartu Tornado Push -4" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-portal">Attack Card</span>
+              <h3>Tornado Push (-4)</h3>
+              <p>Pusaran badai energi pusaka yang jauh lebih ganas, menghempaskan pesaing mundur 4 langkah seketika.</p>
+            </div>
+          </button>
+
+          <button type="button" class="action-card-btn" data-category="control" data-card-id="reverse">
+            <img src="assets/images/cont card.png" alt="Kartu Reverse" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-orange">Control Card</span>
+              <h3>Reverse</h3>
+              <p>Distorsi arus waktu yang memutar balik urutan perjalanan lima semesta di atas jalur labirin.</p>
+            </div>
+          </button>
+
+          <button type="button" class="action-card-btn" data-category="control" data-card-id="skip">
+            <img src="assets/images/cont card 2.png" alt="Kartu Skip" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-orange">Control Card</span>
+              <h3>Skip</h3>
+              <p>Kabut anomali pekat yang membekukan langkah satu petualang sehingga kehilangan satu putaran.</p>
+            </div>
+          </button>
+
+          <button type="button" class="action-card-btn" data-category="control" data-card-id="swap">
+            <img src="assets/images/cont card 3.png" alt="Kartu Swap" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-orange">Control Card</span>
+              <h3>Swap</h3>
+              <p>Celah teleportasi mendadak yang menukar lokasi dua petualang dari ujung labirin yang berbeda.</p>
+            </div>
+          </button>
+
+          <button type="button" class="action-card-btn" data-category="wild" data-card-id="wild">
+            <img src="assets/images/wild card.png" alt="Kartu Wild Card" width="112" height="164" loading="lazy">
+            <div>
+              <span class="tag tag-dark">Special Wild</span>
+              <h3>Wild Card</h3>
+              <p>Resonansi murni Liontin Pusaka yang dapat dibentuk menjadi badai, putaran waktu, jeda, atau perisai sulur duri.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad surface-forest" aria-labelledby="map-heading">
+      <div class="container">
+        <div id="board-explorer">
+          <div class="board-map-stage">
+            <img src="assets/images/board-map.png" alt="Peta papan Dimensional Quest grid 10x10 dengan titik zona interaktif" width="411" height="600" loading="lazy">
+            <button type="button" class="hotspot-pin is-active" style="left: 11%; top: 92%;" data-zone="start" aria-label="Zona 1: Gerbang Start Petak 1">1</button>
+            <button type="button" class="hotspot-pin" style="left: 20%; top: 82%;" data-zone="portal" aria-label="Zona 2: Sinar Portal Dimensi">2</button>
+            <button type="button" class="hotspot-pin" style="left: 56%; top: 53%;" data-zone="vine" aria-label="Zona 3: Sulur Duri Raksasa">3</button>
+            <button type="button" class="hotspot-pin" style="left: 44%; top: 74%;" data-zone="deck" aria-label="Zona 4: Petak Oranye Kelipatan 5">4</button>
+            <button type="button" class="hotspot-pin" style="left: 10%; top: 34%;" data-zone="finish" aria-label="Zona 5: Gerbang Altar Liontin Petak 100">5</button>
+          </div>
+
+          <div>
+            <h2 id="map-heading">Map Dimensional Quest (Petak 1 - 100)</h2>
+            <div class="zone-list" role="list">
+              <button type="button" class="zone-btn is-active" data-zone="start">
+                <span class="zone-btn-title">1. Gerbang Start (Petak 1)</span>
+                <span class="zone-btn-desc">Semua pion mulai di luar papan. Wajib melempar dadu angka 6 agar bisa melangkah masuk.</span>
+              </button>
+              <button type="button" class="zone-btn" data-zone="portal">
+                <span class="zone-btn-title">2. Sinar Portal Dimensi</span>
+                <span class="zone-btn-desc">Celah portal batu biru yang menarik pion melompat jauh ke petak atas.</span>
+              </button>
+              <button type="button" class="zone-btn" data-zone="vine">
+                <span class="zone-btn-title">3. Sulur Duri Raksasa</span>
+                <span class="zone-btn-desc">Jebakan akar berduri yang menyeret pion turun kembali ke jalur bawah.</span>
+              </button>
+              <button type="button" class="zone-btn" data-zone="deck">
+                <span class="zone-btn-title">4. Petak Oranye Kelipatan 5</span>
+                <span class="zone-btn-desc">Titik anomali energi: pemain mengambil 1 Kartu Aksi dari Deck Cards (maks. 5 di tangan).</span>
+              </button>
+              <button type="button" class="zone-btn" data-zone="finish">
+                <span class="zone-btn-title">5. Gerbang Altar Liontin (Petak 100)</span>
+                <span class="zone-btn-desc">Titik finish kemenangan! Angka dadu wajib pas; kelebihan angka membuat pion mundur.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad surface-parchment-light" id="how-to-play" aria-labelledby="rules-heading">
+      <div class="container">
+        <div class="center-header">
+          <h2 id="rules-heading">Cara Bermain &amp; Komponen</h2>
+        </div>
+
+        <ol class="steps-grid-5">
+          <li class="step-card">
+            <span class="tag tag-ember">Langkah 01</span>
+            <h3>Setup Awal</h3>
+            <p>Kocok Deck, pilih 1 pion akrilik di luar papan, ambil 2 kartu modal awal.</p>
+          </li>
+          <li class="step-card">
+            <span class="tag tag-ember">Langkah 02</span>
+            <h3>Wajib Dadu 6</h3>
+            <p>Lempar dadu 6 sisi; angka 6 membuka gerbang masuk ke petak Start.</p>
+          </li>
+          <li class="step-card">
+            <span class="tag tag-ember">Langkah 03</span>
+            <h3>Cek Petak</h3>
+            <p>Portal = naik, Akar Berduri = turun, Kelipatan 5 (oranye) = ambil 1 kartu.</p>
+          </li>
+          <li class="step-card">
+            <span class="tag tag-ember">Langkah 04</span>
+            <h3>Mainkan Kartu</h3>
+            <p>Gunakan kartu Attack/Control/Wild secara strategis (batas 5 kartu di tangan).</p>
+          </li>
+          <li class="step-card">
+            <span class="tag tag-ember">Langkah 05</span>
+            <h3>Angka Pas 100</h3>
+            <p>Pemain pertama mendarat tepat di petak 100 meraih Liontin &amp; menang!</p>
+          </li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Komponen</th>
+                <th scope="col">Jumlah</th>
+                <th scope="col">Spesifikasi &amp; Fungsi Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-strong">Papan Permainan (Board)</td>
+                <td class="td-accent">1 Unit</td>
+                <td>Grid 10x10 (petak 1-100), ilustrasi hutan dimensi, portal biru, akar berduri, slot Deck Cards, altar Liontin.</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Pion Karakter (Standee)</td>
+                <td class="td-accent">5 Pion</td>
+                <td>Akrilik transparan orisinal: Raka, Hawl, Triatta-01, Ratu Fatimah, dan Asmara.</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Deck Kartu Aksi</td>
+                <td class="td-accent">1 Deck</td>
+                <td>Attack (Wind Push -2, Tornado Push -4), Control (Reverse, Skip, Swap), dan Wild Card (belakang wajik marun).</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Dadu 6 Sisi &amp; Rule Book</td>
+                <td class="td-accent">1 Dadu + 1 Buku</td>
+                <td>Penggerak giliran permainan serta buku panduan lengkap setup, alur giliran, dan efek kartu.</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Kemasan Boks (Packaging)</td>
+                <td class="td-accent">1 Boks</td>
+                <td>Kemasan bertema hutan Dimensional Quest dengan informasi usia 8+ dan 2-5 pemain.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="justify-content: center;">
+          <a class="btn btn-primary" href="brainstorming.html">Lanjut ke Proses Pembuatan &amp; Tim</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="card-modal" hidden role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="card-modal-close" aria-label="Tutup detail kartu">&times;</button>
+      <div class="modal-card-layout">
+        <img id="card-modal-img" src="assets/images/att card.png" alt="Ilustrasi kartu aksi" width="200" height="296">
+        <div>
+          <span class="tag tag-portal" id="card-modal-cat">Attack Card</span>
+          <h2 id="card-modal-title">Wind Push (-2)</h2>
+          <p id="card-modal-effect"></p>
+          <p><strong>Kaitan dengan Dunia Cerita:</strong> <span id="card-modal-tip"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="Beranda Dimensional Quest">
+        <img src="assets/images/logo.png" alt="Logo Dimensional Quest" width="120" height="52" loading="lazy">
+      </a>
+      <ul class="footer-credits" aria-label="Tim Pembuat Website">
+        <li>Abid Faturrahman Al-Fath</li>
+        <li>Nizar Rizki Ardiansyah</li>
+        <li>Rayhan Adi Saputra</li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="back-top-btn" id="back-to-top" hidden aria-label="Kembali ke atas halaman">Ke Atas</button>
+</body>
+</html>
