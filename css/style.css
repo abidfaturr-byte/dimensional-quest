@@ -1,4 +1,3 @@
-/* Local Web Fonts */
 @font-face {
   font-family: "Lilita One";
   src: url("../assets/font/LilitaOne-Regular.ttf") format("truetype");
@@ -47,7 +46,6 @@
   font-display: swap;
 }
 
-/* Dimensional Quest Design Tokens */
 :root {
   --dq-forest-deep: #1d3320;
   --dq-forest: #2f5233;
