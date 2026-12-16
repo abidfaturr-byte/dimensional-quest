@@ -882,6 +882,7 @@ select:disabled {
   border-radius: var(--radius-pill);
   background-color: var(--dq-parchment);
   overflow: hidden;
+  cursor: pointer;
 }
 
 .audio-bar-fill {

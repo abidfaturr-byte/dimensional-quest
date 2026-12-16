@@ -9,6 +9,7 @@ const CHARACTER_DATA = {
     summary:
       "Petualang cerdik, berani, dan kompetitif yang selalu mengandalkan strategi matang. Ia mengejar liontin warisan kakeknya setelah segel pusaka itu terlepas.",
     image: "assets/images/card raka.png",
+    audio: "assets/audio/raka 1-disempurnakan-v2.wav",
     durationSec: 35,
     storybook: null,
     paragraphs: [
@@ -24,6 +25,7 @@ const CHARACTER_DATA = {
     summary:
       "Kutu buku pemikir ekonomi politik lulusan Rotterdam-Hindia yang memperjuangkan kemandirian kaum Demi-Human lewat tulisan, diplomasi, dan koperasi.",
     image: "assets/images/card hawl.png",
+    audio: "assets/audio/hawl 1-disempurnakan-v2.wav",
     durationSec: 42,
     storybook: {
       type: "pdf",
@@ -43,6 +45,7 @@ const CHARACTER_DATA = {
     summary:
       "Robot generasi pertama berzirah putih, merah tua, dan biru tua berdasi merah. Ia adalah pemikir terukur yang menjaga stabilitas sistem kota secara mandiri.",
     image: "assets/images/card triatta.png",
+    audio: "assets/audio/triatta 1-disempurnakan-v2.wav",
     durationSec: 38,
     storybook: {
       type: "pdf",
@@ -62,6 +65,7 @@ const CHARACTER_DATA = {
     summary:
       "Ratu berhati lembut yang memikul tanggung jawab takhta di tengah duka saat Kain Persatuan raib, sebelum bangkit menyatukan kembali rakyatnya.",
     image: "assets/images/card fatimah.png",
+    audio: "assets/audio/fatimah 1-disempurnakan-v2.wav",
     durationSec: 40,
     storybook: {
       type: "embed",
@@ -80,6 +84,7 @@ const CHARACTER_DATA = {
     summary:
       "Angsa berhati lembut yang menolak menyerah setelah badai meluluhlantakkan danau. Ia menjahit ulang bendera kain batik hingga persatuan warga kembali kuat.",
     image: "assets/images/card asmara.png",
+    audio: "assets/audio/asmara 1-disempurnakan-v2.wav",
     durationSec: 36,
     storybook: {
       type: "pdf",
@@ -194,23 +199,30 @@ function initStoryPage() {
   const statusMsgEl = document.getElementById("audio-status-msg");
 
   let activeKey = "raka";
-  let isPlaying = false;
-  let elapsedSec = 0;
-  let timerId = null;
+  const audioPlayer = new Audio();
+  audioPlayer.preload = "metadata";
+
+  function syncAudioUI() {
+    const total = isFinite(audioPlayer.duration) && audioPlayer.duration > 0
+      ? audioPlayer.duration
+      : CHARACTER_DATA[activeKey].durationSec;
+    const current = isFinite(audioPlayer.currentTime) ? audioPlayer.currentTime : 0;
+    const pct = total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0;
+    barFillEl.style.width = pct + "%";
+    progressWrap.setAttribute("aria-valuenow", String(pct));
+    timeLabelEl.textContent = formatSeconds(current) + " / " + formatSeconds(total);
+  }
+
+  function setPlayingState(playing) {
+    playIcon.hidden = playing;
+    pauseIcon.hidden = !playing;
+    audioBtn.setAttribute("aria-label", playing ? "Jeda narasi cerita" : "Putar narasi cerita");
+  }
 
   function stopAudio(resetMsg) {
-    isPlaying = false;
-    elapsedSec = 0;
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    playIcon.hidden = false;
-    pauseIcon.hidden = true;
-    audioBtn.setAttribute("aria-label", "Putar narasi cerita");
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+    setPlayingState(false);
     barFillEl.style.width = "0%";
     progressWrap.setAttribute("aria-valuenow", "0");
     const total = CHARACTER_DATA[activeKey].durationSec;
@@ -225,6 +237,13 @@ function initStoryPage() {
     if (!data) return;
     activeKey = key;
     stopAudio(true);
+
+    if (data.audio) {
+      audioPlayer.src = encodeURI(data.audio);
+      audioPlayer.load();
+    } else {
+      audioPlayer.removeAttribute("src");
+    }
 
     imgEl.src = data.image;
     imgEl.alt = "Kartu karakter " + data.name;
@@ -248,45 +267,52 @@ function initStoryPage() {
   }
 
   function toggleAudio() {
-    if (isPlaying) {
-      stopAudio(false);
-      statusMsgEl.textContent = "Narasi dijeda. Klik putar untuk memulai ulang kisah " + CHARACTER_DATA[activeKey].name + ".";
+    const data = CHARACTER_DATA[activeKey];
+    if (!data || !data.audio) return;
+
+    if (!audioPlayer.paused) {
+      audioPlayer.pause();
+      setPlayingState(false);
+      if (statusMsgEl) {
+        statusMsgEl.textContent = "Narasi " + data.name + " dijeda.";
+      }
       return;
     }
 
-    const data = CHARACTER_DATA[activeKey];
-    isPlaying = true;
-    elapsedSec = 0;
-    playIcon.hidden = true;
-    pauseIcon.hidden = false;
-    audioBtn.setAttribute("aria-label", "Hentikan narasi cerita");
-
-    if ("speechSynthesis" in window) {
-      const utterance = new SpeechSynthesisUtterance(data.heading + ". " + data.paragraphs.join(" "));
-      utterance.lang = "id-ID";
-      utterance.rate = 0.96;
-      utterance.onend = function () {
-        stopAudio(false);
-        statusMsgEl.textContent = "Pembacaan kisah " + data.name + " selesai.";
-      };
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utterance);
-      statusMsgEl.textContent = "Sedang membacakan kisah " + data.name + "...";
-    } else {
-      statusMsgEl.textContent = "Mode timer baca aktif (browser tidak mendukung Web Speech API).";
+    const playPromise = audioPlayer.play();
+    setPlayingState(true);
+    if (statusMsgEl) {
+      statusMsgEl.textContent = "Sedang memutar narasi " + data.name + ".";
     }
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        setPlayingState(false);
+        if (statusMsgEl) {
+          statusMsgEl.textContent = "Gagal memutar file audio " + data.name + ".";
+        }
+      });
+    }
+  }
 
-    timerId = setInterval(function () {
-      elapsedSec += 0.5;
-      const pct = Math.min(100, Math.round((elapsedSec / data.durationSec) * 100));
-      barFillEl.style.width = pct + "%";
-      progressWrap.setAttribute("aria-valuenow", String(pct));
-      timeLabelEl.textContent = formatSeconds(Math.min(elapsedSec, data.durationSec)) + " / " + formatSeconds(data.durationSec);
-      if (elapsedSec >= data.durationSec) {
-        stopAudio(false);
-        statusMsgEl.textContent = "Pembacaan kisah " + data.name + " selesai.";
-      }
-    }, 500);
+  audioPlayer.addEventListener("loadedmetadata", syncAudioUI);
+  audioPlayer.addEventListener("timeupdate", syncAudioUI);
+  audioPlayer.addEventListener("ended", function () {
+    setPlayingState(false);
+    audioPlayer.currentTime = 0;
+    syncAudioUI();
+    if (statusMsgEl) {
+      statusMsgEl.textContent = "Narasi " + CHARACTER_DATA[activeKey].name + " selesai diputar.";
+    }
+  });
+
+  if (progressWrap) {
+    progressWrap.addEventListener("click", function (ev) {
+      if (!isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      const rect = progressWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      audioPlayer.currentTime = ratio * audioPlayer.duration;
+      syncAudioUI();
+    });
   }
 
   tabs.forEach(function (tab) {
